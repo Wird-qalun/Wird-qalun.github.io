@@ -10,24 +10,53 @@
 <meta property="og:image" content="https://wird-qalun.github.io/app/icon.png">
 <link rel="icon" href="app/icon.png">
 <style>
-  :root { --p:#7B2240; --a:#C96F8A; --bg:#FAF5F1; --ink:#241B19; --muted:#7A6A66; }
+  :root { --p:#7B2240; --soft:#F3E6EA; --bg:#FAF5F1; --ink:#241B19; --muted:#7A6A66; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif; line-height:1.7; }
-  main { max-width:520px; margin:0 auto; padding:32px 20px 48px; }
+  html, body { margin:0; }
+  body { background:var(--bg); color:var(--ink); line-height:1.7;
+         font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:28px 18px 36px; }
   header { text-align:center; }
-  header img { width:96px; height:96px; border-radius:22px; box-shadow:0 6px 20px rgba(123,34,64,.25); }
-  h1 { margin:14px 0 4px; font-size:30px; color:var(--p); }
-  .lead { margin:0; color:var(--muted); font-size:17px; }
-  .btn { display:block; margin:26px 0 8px; padding:16px; text-align:center; border-radius:16px;
-         background:var(--p); color:#fff; font-size:20px; font-weight:700; text-decoration:none; }
-  .note { text-align:center; color:var(--muted); font-size:14px; margin:0; }
-  .card { background:#fff; border-radius:18px; padding:18px 20px; margin-top:22px;
-          border:1px solid rgba(123,34,64,.12); }
-  .card h2 { margin:0 0 8px; font-size:18px; color:var(--p); }
-  ol, ul { margin:0; padding-right:22px; }
-  li { margin:4px 0; }
-  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:28px; }
+  header img { width:84px; height:84px; border-radius:20px; box-shadow:0 6px 20px rgba(123,34,64,.25); }
+  h1 { margin:10px 0 2px; font-size:28px; color:var(--p); }
+  .lead { margin:0; color:var(--muted); font-size:16px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; margin:20px 0 6px; padding:15px;
+         border-radius:16px; background:var(--p); color:#fff; font-size:19px; font-weight:700; text-decoration:none;
+         box-shadow:0 6px 16px rgba(123,34,64,.25); }
+  .btn svg { width:22px; height:22px; }
+  .note { text-align:center; color:var(--muted); font-size:13px; margin:0; }
+  .slider { margin-top:26px; background:#fff; border-radius:22px; border:1px solid rgba(123,34,64,.12); overflow:hidden; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; scroll-behavior:smooth; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:center; padding:24px 22px 8px; min-height:330px; }
+  .badge { width:64px; height:64px; margin:0 auto 10px; border-radius:50%; background:var(--soft);
+           display:flex; align-items:center; justify-content:center; font-size:30px; }
+  .slide h2 { text-align:center; margin:0 0 2px; font-size:20px; color:var(--p); }
+  .slide .sub { text-align:center; color:var(--muted); margin:0 0 16px; font-size:14px; }
+  .steps { list-style:none; margin:0; padding:0; }
+  .steps li { display:flex; align-items:flex-start; gap:12px; margin:0 0 12px; font-size:16px; }
+  .steps b.n { flex:0 0 28px; height:28px; border-radius:50%; background:var(--p); color:#fff;
+               display:flex; align-items:center; justify-content:center; font-size:14px; }
+  details { margin-top:6px; background:var(--bg); border-radius:12px; padding:8px 12px; font-size:14px; color:var(--muted); }
+  summary { cursor:pointer; color:var(--p); font-weight:700; }
+  details p { margin:6px 0 2px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tile { background:var(--bg); border-radius:14px; padding:12px 10px; text-align:center; font-size:14px; line-height:1.5; }
+  .tile span { display:block; font-size:24px; margin-bottom:4px; }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:10px 16px 16px; }
+  .dots { display:flex; gap:7px; }
+  .dot { width:8px; height:8px; border-radius:8px; background:rgba(123,34,64,.22); transition:all .25s; border:0; padding:0; cursor:pointer; }
+  .dot.on { width:22px; background:var(--p); }
+  .go { border:0; background:var(--soft); color:var(--p); font:inherit; font-weight:700; padding:8px 16px; border-radius:12px; cursor:pointer; }
+  .go[hidden] { display:block; visibility:hidden; }
+  .share { margin-top:18px; text-align:center; }
+  .share button { border:1px solid rgba(123,34,64,.25); background:#fff; color:var(--p); font:inherit;
+                  padding:9px 16px; border-radius:12px; cursor:pointer; margin:0 4px 8px; }
+  .qr { display:none; margin:8px auto 0; background:#fff; border-radius:18px; padding:14px; width:220px; }
+  .qr.on { display:block; }
+  .qr img { width:100%; height:auto; display:block; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:22px; }
+  footer a { color:inherit; }
 </style>
 </head>
 <body>
@@ -35,53 +64,108 @@
   <header>
     <img src="app/icon.png" alt="">
     <h1>وِرد قالون</h1>
-    <p class="lead">اقرأ وردك اليومي من القرآن مع أهلك وأصحابك، برواية قالون.</p>
+    <p class="lead">وردك اليومي من القرآن مع أهلك وأصحابك، برواية قالون.</p>
   </header>
+  <a class="btn" href="app/wird-qalun.apk" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+    تنزيل التطبيق
+  </a>
+  <p class="note">مجاني · لهواتف أندرويد · نحو 40 ميغابايت</p>
 
-  <a class="btn" href="app/wird-qalun.apk" download>تنزيل التطبيق (أندرويد)</a>
-  <p class="note">نسخة تجريبية · نحو 40 ميغابايت · لهواتف أندرويد فقط</p>
+  <section class="slider" aria-label="كيف تبدأ">
+    <div class="track" id="track">
+      <div class="slide">
+        <div class="badge">📲</div>
+        <h2>نزّل وثبّت</h2>
+        <p class="sub">دقيقة واحدة فقط</p>
+        <ol class="steps">
+          <li><b class="n">1</b><span>اضغط «تنزيل التطبيق» في الأعلى.</span></li>
+          <li><b class="n">2</b><span>افتح الملف من الإشعارات.</span></li>
+          <li><b class="n">3</b><span>اضغط «تثبيت».</span></li>
+        </ol>
+        <details>
+          <summary>ظهرت لك رسالة تحذير؟</summary>
+          <p>• «التثبيت ممنوع»: اضغط «الإعدادات» وفعّل «السماح من هذا المصدر» ثم ارجع.</p>
+          <p>• «Play Protect»: اختر «التثبيت على أي حال»، فالتطبيق ليس في المتجر بعد.</p>
+          <p>• لم يظهر زر «فتح»: افتحه من أيقونة «وِرد» في شاشة الهاتف.</p>
+        </details>
+      </div>
+      <div class="slide">
+        <div class="badge">🤝</div>
+        <h2>انضمّ إلى مجموعتك</h2>
+        <p class="sub">أو ابدأ ختمة شخصية وحدك</p>
+        <ol class="steps">
+          <li><b class="n">1</b><span>أنشئ حسابًا باسمك وبريدك.</span></li>
+          <li><b class="n">2</b><span>في «مجموعاتي» اضغط «الانضمام برمز».</span></li>
+          <li><b class="n">3</b><span>اكتب الرمز الذي أرسله لك صاحبك.</span></li>
+        </ol>
+        <details>
+          <summary>كيف أُحدّث التطبيق؟</summary>
+          <p>يُعلمك التطبيق بنفسه إذا صدرت نسخة جديدة. نزّلها من هنا وثبّتها فوق القديمة، فيبقى حسابك كما هو.</p>
+        </details>
+      </div>
+      <div class="slide">
+        <div class="badge">📖</div>
+        <h2>وِردك كل يوم</h2>
+        <p class="sub">اقرأ، ثم اضغط «أنهيت وردي»</p>
+        <div class="grid">
+          <div class="tile"><span>🕌</span>مصحف قالون كاملًا، يعمل دون إنترنت</div>
+          <div class="tile"><span>👥</span>ورد مشترك لكل مجموعة</div>
+          <div class="tile"><span>🌅</span>تنبيه صباحي بورد اليوم</div>
+          <div class="tile"><span>✨</span>آية اليوم وتفسيرها</div>
+          <div class="tile"><span>💬</span>محادثة اختيارية للمجموعة</div>
+          <div class="tile"><span>🤍</span>بلا ترتيب ولا نقاط</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="go" id="prev" hidden>السابق</button>
+      <div class="dots">
+        <button class="dot on" aria-label="الشريحة 1"></button>
+        <button class="dot" aria-label="الشريحة 2"></button>
+        <button class="dot" aria-label="الشريحة 3"></button>
+      </div>
+      <button class="go" id="next">التالي</button>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>طريقة التثبيت</h2>
-    <ol>
-      <li>اضغط زر «تنزيل التطبيق» أعلاه، وانتظر حتى يكتمل التنزيل.</li>
-      <li>افتح الملف الذي نزل (من الإشعارات أو من مجلد التنزيلات).</li>
-      <li>إن ظهرت رسالة تمنع التثبيت، اضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، ثم ارجع واضغط «تثبيت».</li>
-      <li>إن ظهر تحذير Google Play Protect، اختر «التثبيت على أي حال»؛ فالتطبيق ليس من المتجر بعد.</li>
-      <li>بعد «تم التثبيت» قد لا يظهر زر «فتح» في بعض الهواتف: ابحث عن أيقونة «وِرد» في شاشة الهاتف وافتحه منها.</li>
-    </ol>
-    <p class="note" style="text-align:right;margin-top:8px">للتحديث: نزّل الملف من هنا من جديد وثبّته فوق القديم، فيبقى حسابك كما هو. والتطبيق يُعلمك بنفسه إذا صدرت نسخة جديدة.</p>
+  <div class="share">
+    <button id="copy">نسخ الرابط</button>
+    <button id="showqr">رمز QR</button>
+    <div class="qr" id="qr"><img src="app/qr.png" alt="رمز QR لصفحة التنزيل"></div>
   </div>
 
-  <div class="card">
-    <h2>بعد التثبيت</h2>
-    <ol>
-      <li>أنشئ حسابًا باسمك وبريدك وكلمة مرور (احفظ كلمة المرور).</li>
-      <li>في تبويب «مجموعاتي» اضغط «الانضمام برمز»، واكتب رمز الدعوة الذي أرسله لك صاحبك.</li>
-      <li>كل يوم: اقرأ وردك ثم اضغط «أنهيت وردي».</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2>في التطبيق</h2>
-    <ul>
-      <li>مصحف قالون كاملًا، يعمل دون إنترنت بعد تنزيله.</li>
-      <li>ورد يومي مشترك لكل مجموعة، ومن أتمّ ومن لم يُتمّ بعد.</li>
-      <li>تذكير يومي، وسلسلة أيامك، وسجلّ ختمات المجموعة.</li>
-      <li>«زايد»: سجّل ما قرأته زيادةً على الورد.</li>
-      <li>ختمة شخصية وحدك، ومحادثة اختيارية داخل المجموعة.</li>
-      <li>وضع ليلي للقراءة.</li>
-      <li>بلا ترتيب ولا نقاط: الهدف القراءة والمواظبة.</li>
-    </ul>
-  </div>
-
-  <div class="card" style="text-align:center">
-    <h2>شارك التطبيق</h2>
-    <p>امسح الرمز بكاميرا الهاتف لفتح صفحة التنزيل.</p>
-    <img src="app/qr.png" alt="رمز QR لصفحة التنزيل" width="220" height="220" style="max-width:70%;height:auto">
-  </div>
-
-  <footer>وِرد قالون · الإصدار التجريبي 0.7 · <a href="privacy.html" style="color:inherit">سياسة الخصوصية</a></footer>
+  <footer>وِرد قالون · الإصدار التجريبي 0.7 · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </main>
+<script>
+  const track = document.getElementById('track');
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('.dot')];
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  let cur = 0;
+  const go = i => slides[Math.max(0, Math.min(slides.length - 1, i))]
+      .scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  function show(i) {
+    cur = i;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    prev.hidden = i === 0;
+    next.textContent = i === slides.length - 1 ? 'تنزيل التطبيق' : 'التالي';
+  }
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) show(slides.indexOf(e.target));
+  }), { root: track, threshold: 0.6 });
+  slides.forEach(s => obs.observe(s));
+  next.onclick = () => cur === slides.length - 1
+      ? document.querySelector('.btn').click()
+      : go(cur + 1);
+  prev.onclick = () => go(cur - 1);
+  dots.forEach((d, k) => d.onclick = () => go(k));
+
+  document.getElementById('showqr').onclick = () => document.getElementById('qr').classList.toggle('on');
+  document.getElementById('copy').onclick = async e => {
+    try { await navigator.clipboard.writeText('https://wird-qalun.github.io/'); e.target.textContent = 'نُسخ ✓'; }
+    catch (_) { e.target.textContent = 'wird-qalun.github.io'; }
+  };
+</script>
 </body>
 </html>

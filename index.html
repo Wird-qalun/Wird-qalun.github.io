@@ -57,6 +57,42 @@
   .qr img { width:100%; height:auto; display:block; }
   footer { text-align:center; color:var(--muted); font-size:13px; margin-top:22px; }
   footer a { color:inherit; }
+  /* دليل التثبيت المصوَّر */
+  .guide { position:fixed; inset:0; background:rgba(36,27,25,.55); display:none; z-index:10; }
+  .guide.on { display:block; }
+  .sheet { position:absolute; inset:auto 0 0 0; max-height:92vh; overflow-y:auto; background:var(--bg);
+           border-radius:22px 22px 0 0; padding:18px 16px 28px; max-width:520px; margin:0 auto; }
+  .sheet h2 { margin:0 0 2px; color:var(--p); font-size:21px; text-align:center; }
+  .sheet .sub { text-align:center; color:var(--muted); margin:0 0 14px; font-size:14px; }
+  .close { position:sticky; top:0; float:left; border:0; background:var(--soft); color:var(--p); width:36px; height:36px;
+           border-radius:50%; font-size:18px; cursor:pointer; }
+  .step { background:#fff; border-radius:18px; padding:14px; margin:0 0 12px; border:1px solid rgba(123,34,64,.12); }
+  .step h3 { margin:0 0 8px; font-size:17px; display:flex; gap:10px; align-items:center; }
+  .step h3 b { flex:0 0 28px; height:28px; border-radius:50%; background:var(--p); color:#fff; display:flex;
+               align-items:center; justify-content:center; font-size:14px; }
+  .step p { margin:8px 0 0; font-size:14px; color:var(--muted); }
+  .phone { direction:ltr; text-align:left; background:#ECEFF3; border-radius:14px; padding:14px; font-family:Roboto, Arial, sans-serif; }
+  .dlg { background:#fff; border-radius:16px; padding:14px 16px 10px; box-shadow:0 2px 8px rgba(0,0,0,.12); color:#1f1f1f; }
+  .dlg .t { font-size:15px; font-weight:600; margin-bottom:6px; }
+  .dlg .b { font-size:13px; color:#555; line-height:1.45; }
+  .dlg .acts { display:flex; justify-content:flex-end; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  .dlg .a { font-size:13px; color:#1a5fb4; font-weight:600; padding:6px 10px; border-radius:16px; }
+  .dlg .a.hit { background:#1a5fb4; color:#fff; box-shadow:0 0 0 4px rgba(26,95,180,.25); animation:pulse 1.6s infinite; }
+  .bar { background:#2b2b2b; color:#fff; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between;
+         align-items:center; font-size:13px; }
+  .bar .a.hit { background:#8ab4f8; color:#1f1f1f; }
+  .row { display:flex; justify-content:space-between; align-items:center; background:#fff; border-radius:12px; padding:12px 14px;
+         font-size:14px; margin-top:8px; }
+  .tg { width:40px; height:22px; border-radius:11px; background:#1a5fb4; position:relative; box-shadow:0 0 0 4px rgba(26,95,180,.25);
+        animation:pulse 1.6s infinite; }
+  .tg::after { content:""; position:absolute; right:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; }
+  .app { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .app img { width:34px; height:34px; border-radius:8px; }
+  .hint { direction:rtl; text-align:center; font-family:inherit; color:var(--p); font-weight:700; font-size:13px; margin-top:8px; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 7px rgba(26,95,180,.12); } }
+  .ok { background:#EEF6EE; border-color:#cfe5cf; }
+  .howto { display:block; margin:6px auto 0; border:0; background:none; color:var(--p); font:inherit; font-weight:700;
+           text-decoration:underline; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -71,6 +107,7 @@
     تنزيل التطبيق
   </a>
   <p class="note">مجاني · لهواتف أندرويد · نحو 40 ميغابايت</p>
+  <button class="howto" id="howto">كيف أثبّته؟ الخطوات بالصور</button>
 
   <section class="slider" aria-label="كيف تبدأ">
     <div class="track" id="track">
@@ -83,6 +120,7 @@
           <li><b class="n">2</b><span>افتح الملف من الإشعارات.</span></li>
           <li><b class="n">3</b><span>اضغط «تثبيت».</span></li>
         </ol>
+        <button class="howto" onclick="document.getElementById('howto').click()">الخطوات بالصور</button>
         <details>
           <summary>ظهرت لك رسالة تحذير؟</summary>
           <p>• «التثبيت ممنوع»: اضغط «الإعدادات» وفعّل «السماح من هذا المصدر» ثم ارجع.</p>
@@ -137,6 +175,68 @@
 
   <footer>وِرد قالون · الإصدار 1.0 · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </main>
+
+<div class="guide" id="guide" role="dialog" aria-label="خطوات التثبيت">
+  <div class="sheet">
+    <button class="close" id="gclose" aria-label="إغلاق">✕</button>
+    <h2>ثبّت التطبيق في دقيقة</h2>
+    <p class="sub">بدأ التنزيل. اتبع ما يظهر لك، خطوة خطوة.</p>
+
+    <div class="step">
+      <h3><b>1</b>Chrome يسأل قبل التنزيل</h3>
+      <div class="phone"><div class="dlg">
+        <div class="t">Télécharger le fichier ?</div>
+        <div class="b">Ce type de fichier peut endommager votre appareil. Voulez-vous quand même télécharger wird-qalun.apk ?</div>
+        <div class="acts"><span class="a">Annuler</span><span class="a hit">Télécharger quand même</span></div>
+      </div><div class="hint">اضغط «Télécharger quand même»</div></div>
+      <p>تنبيه عام يُظهره Chrome لكل ملفات التطبيقات، لا لتطبيقنا خاصة.</p>
+    </div>
+
+    <div class="step">
+      <h3><b>2</b>افتح الملف بعد التنزيل</h3>
+      <div class="phone"><div class="bar"><span>wird-qalun.apk · 41 Mo</span><span class="a hit" style="padding:5px 10px;border-radius:14px;font-weight:600">Ouvrir</span></div>
+      <div class="hint">اضغط «Ouvrir»</div></div>
+      <p><b>هذه أهم خطوة:</b> التنزيل وحده لا يثبّت التطبيق. إن اختفت الرسالة، فاسحب الإشعارات من أعلى الشاشة واضغط على <b>wird-qalun.apk</b>، أو افتح قائمة Chrome <bdi>⋮</bdi> ثم <bdi>Téléchargements</bdi> ثم اضغط على الملف.</p>
+    </div>
+
+    <div class="step">
+      <h3><b>3</b>اسمح بالتثبيت (أول مرة فقط)</h3>
+      <div class="phone"><div class="dlg">
+        <div class="t">Installation bloquée</div>
+        <div class="b">Pour des raisons de sécurité, votre téléphone n'est pas autorisé à installer des applis inconnues provenant de cette source.</div>
+        <div class="acts"><span class="a">Annuler</span><span class="a hit">Paramètres</span></div>
+      </div>
+      <div class="row"><span>Autoriser cette source</span><span class="tg"></span></div>
+      <div class="hint">اضغط «<bdi>Paramètres</bdi>» ثم فعّل المفتاح، ثم ارجع</div></div>
+      <p>تسمح بهذا لـ Chrome (أو مدير الملفات) مرة واحدة. ويمكنك إطفاؤه بعد التثبيت.</p>
+    </div>
+
+    <div class="step">
+      <h3><b>4</b>اضغط «Installer»</h3>
+      <div class="phone"><div class="dlg">
+        <div class="app"><img src="app/icon.png" alt=""><div class="t" style="margin:0">وِرد قالون</div></div>
+        <div class="b">Voulez-vous installer cette application ?</div>
+        <div class="acts"><span class="a">Annuler</span><span class="a hit">Installer</span></div>
+      </div></div>
+    </div>
+
+    <div class="step">
+      <h3><b>5</b>إن ظهر تنبيه Play Protect</h3>
+      <div class="phone"><div class="dlg">
+        <div class="t">Application non reconnue</div>
+        <div class="b">Play Protect ne reconnaît pas le développeur de cette application.</div>
+        <div class="acts"><span class="a">OK</span><span class="a hit">Installer quand même</span></div>
+      </div><div class="hint">اضغط «<bdi>Installer quand même</bdi>»<br>وقد تجده تحت «<bdi>Plus de détails</bdi>»</div></div>
+      <p>يظهر لأن التطبيق ليس في متجر Google بعد. التطبيق لا يطلب الوصول إلى صورك ولا جهات اتصالك ولا موقعك.</p>
+    </div>
+
+    <div class="step ok">
+      <h3><b>✓</b>تمّ!</h3>
+      <p style="margin:0">اضغط «Ouvrir»، أو افتحه لاحقًا من أيقونة <b>وِرد قالون</b> بين تطبيقات هاتفك.</p>
+    </div>
+    <p class="sub">قد تختلف الكلمات قليلًا حسب نوع الهاتف (Samsung، Xiaomi، Oppo…)، والخطوات نفسها.</p>
+  </div>
+</div>
 <script>
   const track = document.getElementById('track');
   const slides = [...document.querySelectorAll('.slide')];
@@ -166,6 +266,14 @@
     try { await navigator.clipboard.writeText('https://wird-qalun.github.io/'); e.target.textContent = 'نُسخ ✓'; }
     catch (_) { e.target.textContent = 'wird-qalun.github.io'; }
   };
+
+  const guide = document.getElementById('guide');
+  const openGuide = () => guide.classList.add('on');
+  document.querySelector('.btn').addEventListener('click', openGuide);
+  document.getElementById('howto').onclick = openGuide;
+  document.getElementById('gclose').onclick = () => guide.classList.remove('on');
+  guide.onclick = e => { if (e.target === guide) guide.classList.remove('on'); };
+  if (location.hash === '#install') openGuide();
 </script>
 </body>
 </html>

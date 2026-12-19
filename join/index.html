@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة إلى مجموعة · وِرد قالون</title>
+<meta name="description" content="دعوة للانضمام إلى مجموعة لقراءة الورد اليومي من القرآن، برواية قالون.">
+<meta property="og:title" content="دعوة إلى مجموعة · وِرد قالون">
+<meta property="og:description" content="انضمّ إلى مجموعتك واقرأ الورد اليومي من القرآن معًا.">
+<meta property="og:image" content="https://wird-qalun.github.io/app/icon.png">
+<link rel="icon" href="../app/icon.png">
+<style>
+  :root { --p:#7B2240; --soft:#F3E6EA; --bg:#FAF5F1; --ink:#241B19; --muted:#7A6A66; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { background:var(--bg); color:var(--ink); line-height:1.7;
+         font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:28px 18px 36px; text-align:center; }
+  img.icon { width:76px; height:76px; border-radius:18px; box-shadow:0 6px 20px rgba(123,34,64,.25); }
+  h1 { margin:10px 0 2px; font-size:24px; color:var(--p); }
+  .lead { margin:0; color:var(--muted); }
+  .code { margin:20px 0 6px; background:#fff; border:2px dashed rgba(123,34,64,.35); border-radius:18px; padding:14px; }
+  .code small { color:var(--muted); display:block; }
+  .code b { display:block; direction:ltr; font-size:36px; letter-spacing:8px; color:var(--p); }
+  .copy { border:0; background:var(--soft); color:var(--p); font:inherit; font-weight:700; padding:8px 18px; border-radius:12px; cursor:pointer; }
+  .btn { display:block; margin:18px 0 6px; padding:15px; border-radius:16px; background:var(--p); color:#fff;
+         font-size:19px; font-weight:700; text-decoration:none; box-shadow:0 6px 16px rgba(123,34,64,.25); }
+  .steps { text-align:right; background:#fff; border-radius:18px; padding:16px 18px; margin-top:18px; border:1px solid rgba(123,34,64,.12); }
+  .steps ol { margin:0; padding:0 20px 0 0; }
+  .steps li { margin:0 0 8px; }
+  .muted { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../app/icon.png" alt="">
+  <h1>دعوة إلى مجموعة</h1>
+  <p class="lead">اقرأ الورد اليومي من القرآن مع مجموعتك، برواية قالون.</p>
+
+  <div class="code" id="box">
+    <small>رمز الدعوة</small>
+    <b id="code">——————</b>
+    <button class="copy" id="copy">نسخ الرمز</button>
+  </div>
+
+  <a class="btn" id="dl" href="../app/wird-qalun.apk">تنزيل التطبيق (أندرويد)</a>
+  <p class="muted">عند الضغط يُنسخ الرمز تلقائيًا.</p>
+
+  <div class="steps">
+    <ol>
+      <li>نزّل التطبيق وثبّته (إن لم يكن عندك).</li>
+      <li>افتحه وأنشئ حسابك.</li>
+      <li>من «مجموعاتي» اضغط «الانضمام إلى مجموعة برمز»: ستجد الرمز مكتوبًا، فاضغط «انضمّ».</li>
+    </ol>
+  </div>
+  <p class="muted">إن كان التطبيق مثبّتًا عندك، يفتح رابط الدعوة التطبيقَ مباشرة.</p>
+  <p class="muted"><a href="../">صفحة التطبيق وطريقة التثبيت</a></p>
+</main>
+<script>
+  const code = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase();
+  const ok = /^[A-Z0-9]{6}$/.test(code);
+  if (ok) document.getElementById('code').textContent = code;
+  else document.getElementById('box').style.display = 'none';
+  const copy = () => ok && navigator.clipboard && navigator.clipboard.writeText(code).catch(() => {});
+  document.getElementById('copy').onclick = () => {
+    copy(); document.getElementById('copy').textContent = 'نُسخ الرمز ✓';
+  };
+  document.getElementById('dl').addEventListener('click', copy);
+</script>
+</body>
+</html>

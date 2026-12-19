@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.wirdqalun.app",
+    "sha256_cert_fingerprints": ["10:37:EE:17:79:6D:95:64:66:01:FD:EB:5B:04:72:2D:17:1D:05:4F:BF:89:38:4C:1A:21:01:4E:E0:3C:F8:B0"]
+  }
+}]

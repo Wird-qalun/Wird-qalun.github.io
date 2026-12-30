@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "surah_objectives",
+      "kind": "surah",
+      "title": "مقصد السورة",
+      "file": "surah_objectives.json",
+      "source": "مقاصد السور من «المختصر في تفسير القرآن الكريم» — دار المختصر",
+      "license": "CC BY-NC-ND 4.0",
+      "verbatim": true,
+      "version": "7.0.0",
+      "order": 10
+    },
+    {
+      "id": "surah_aims",
+      "kind": "surah",
+      "title": "أغراض السورة",
+      "file": "surah_aims.json",
+      "source": "تلخيص مبسّط لأغراض السورة في «التحرير والتنوير» للشيخ محمد الطاهر ابن عاشور، وليس نصّ الكتاب",
+      "license": "العبارات من التطبيق",
+      "verbatim": false,
+      "version": "1",
+      "order": 12,
+      "collapsed": true
+    },
+    {
+      "id": "surah_intro",
+      "kind": "surah",
+      "title": "تعريف بالسورة",
+      "file": "surah_intro.json",
+      "source": "«التفسير الواضح» للشيخ محمد محمود حجازي",
+      "license": "نصّ المؤلف",
+      "verbatim": true,
+      "version": "1",
+      "order": 14,
+      "collapsed": true
+    },
+    {
+      "id": "gharib",
+      "kind": "ayah",
+      "title": "معاني الكلمات",
+      "file": "gharib.json",
+      "source": "«الميسر في غريب القرآن الكريم» — مجمع الملك فهد لطباعة المصحف الشريف (مع ترك بعض المعاني)",
+      "license": "CC BY-NC-ND 4.0",
+      "verbatim": true,
+      "version": "1.2.0",
+      "order": 20
+    }
+  ]
+}

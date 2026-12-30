@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/web/">
+  <meta charset="UTF-8">
+  <title>وِرد قالون</title>
+  <meta name="description" content="ورد يومي من القرآن مع مجموعتك، برواية قالون">
+  <!-- نسخة تجربة: لا تظهر في محركات البحث -->
+  <meta name="robots" content="noindex">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="وِرد قالون">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 16px; background: #7b2240; color: #fff; font: 16px system-ui, sans-serif; }
+    #splash img { width: 96px; height: 96px; }
+  </style>
+</head>
+<body>
+  <div id="splash"><img src="icons/icon-192.png" alt=""><div>جارٍ فتح وِرد قالون…</div></div>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    addEventListener('flutter-first-frame', () => {
+      document.getElementById('splash')?.remove();
+      // أول فتح: ما حُمّل قبل أن يبدأ sw.js يُحفظ الآن، ليفتح التطبيق دون إنترنت من المرة التالية
+      navigator.serviceWorker?.ready.then((r) => r.active.postMessage(
+        [location.href.split(/[?#]/)[0], ...performance.getEntriesByType('resource').map((e) => e.name)]));
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

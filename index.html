@@ -57,6 +57,10 @@
   .qr img { width:100%; height:auto; display:block; }
   footer { text-align:center; color:var(--muted); font-size:13px; margin-top:22px; }
   footer a { color:inherit; }
+  .ios-only { display:none; }
+  .ios .ios-only { display:revert; }
+  .ios .btn.ios-only { display:flex; }
+  .ios .android-only { display:none; }
   /* دليل التثبيت المصوَّر */
   .guide { position:fixed; inset:0; background:rgba(36,27,25,.55); display:none; z-index:10; }
   .guide.on { display:block; }
@@ -102,26 +106,34 @@
     <h1>وِرد قالون</h1>
     <p class="lead">وردك اليومي من القرآن مع أهلك وأصحابك، برواية قالون.</p>
   </header>
-  <a class="btn" href="app/wird-qalun.apk" download>
+  <a class="btn ios-only" href="web/">افتح التطبيق على الآيفون</a>
+  <p class="note ios-only">مجاني · يعمل من Safari، بلا تنزيل من App Store</p>
+  <a class="btn android-only" id="apk" href="app/wird-qalun.apk" download>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
     تنزيل التطبيق
   </a>
-  <p class="note">مجاني · لهواتف أندرويد · نحو 40 ميغابايت</p>
-  <button class="howto" id="howto">كيف أثبّته؟ الخطوات بالصور</button>
+  <p class="note android-only">مجاني · لهواتف أندرويد · نحو 40 ميغابايت</p>
+  <button class="howto android-only" id="howto">كيف أثبّته؟ الخطوات بالصور</button>
 
   <section class="slider" aria-label="كيف تبدأ">
     <div class="track" id="track">
       <div class="slide">
         <div class="badge">📲</div>
-        <h2>نزّل وثبّت</h2>
+        <h2 class="ios-only">ضعه على شاشتك</h2>
+        <h2 class="android-only">نزّل وثبّت</h2>
         <p class="sub">دقيقة واحدة فقط</p>
-        <ol class="steps">
+        <ol class="steps ios-only">
+          <li><b class="n">1</b><span>افتح هذه الصفحة في Safari، واضغط «افتح التطبيق على الآيفون».</span></li>
+          <li><b class="n">2</b><span>اضغط زرّ المشاركة <bdi>(Partager)</bdi>، ثم «إضافة إلى الشاشة الرئيسية» <bdi>(Sur l’écran d’accueil)</bdi>.</span></li>
+          <li><b class="n">3</b><span>افتح «وِرد قالون» من أيقونته، ثم سجّل الدخول هناك.</span></li>
+        </ol>
+        <ol class="steps android-only">
           <li><b class="n">1</b><span>اضغط «تنزيل التطبيق» في الأعلى.</span></li>
           <li><b class="n">2</b><span>افتح الملف من الإشعارات.</span></li>
           <li><b class="n">3</b><span>اضغط «تثبيت».</span></li>
         </ol>
-        <button class="howto" onclick="document.getElementById('howto').click()">الخطوات بالصور</button>
-        <details>
+        <button class="howto android-only" onclick="document.getElementById('howto').click()">الخطوات بالصور</button>
+        <details class="android-only">
           <summary>ظهرت لك رسالة تحذير؟</summary>
           <p>• «التثبيت ممنوع»: اضغط «الإعدادات» وفعّل «السماح من هذا المصدر» ثم ارجع.</p>
           <p>• «Play Protect»: اختر «التثبيت على أي حال»، فالتطبيق ليس في المتجر بعد.</p>
@@ -139,7 +151,8 @@
         </ol>
         <details>
           <summary>كيف أُحدّث التطبيق؟</summary>
-          <p>يُعلمك التطبيق بنفسه إذا صدرت نسخة جديدة. نزّلها من هنا وثبّتها فوق القديمة، فيبقى حسابك كما هو.</p>
+          <p class="ios-only">يتحدّث وحده كلما فتحته والإنترنت متوفّر.</p>
+          <p class="android-only">يُعلمك التطبيق بنفسه إذا صدرت نسخة جديدة. نزّلها من هنا وثبّتها فوق القديمة، فيبقى حسابك كما هو.</p>
         </details>
       </div>
       <div class="slide">
@@ -247,6 +260,10 @@
   </div>
 </div>
 <script>
+  // الآيفون والآيباد: نسخة الويب بدل ملف أندرويد (الآيباد الحديث يعرّف نفسه كـ Mac)
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent)
+      || (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
+  if (ios) document.documentElement.classList.add('ios');
   const track = document.getElementById('track');
   const slides = [...document.querySelectorAll('.slide')];
   const dots = [...document.querySelectorAll('.dot')];
@@ -258,14 +275,14 @@
     cur = i;
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
     prev.hidden = i === 0;
-    next.textContent = i === slides.length - 1 ? 'تنزيل التطبيق' : 'التالي';
+    next.textContent = i === slides.length - 1 ? (ios ? 'افتح التطبيق' : 'تنزيل التطبيق') : 'التالي';
   }
   const obs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) show(slides.indexOf(e.target));
   }), { root: track, threshold: 0.6 });
   slides.forEach(s => obs.observe(s));
   next.onclick = () => cur === slides.length - 1
-      ? document.querySelector('.btn').click()
+      ? document.querySelector(ios ? '.btn.ios-only' : '#apk').click()
       : go(cur + 1);
   prev.onclick = () => go(cur - 1);
   dots.forEach((d, k) => d.onclick = () => go(k));
@@ -278,11 +295,11 @@
 
   const guide = document.getElementById('guide');
   const openGuide = () => guide.classList.add('on');
-  document.querySelector('.btn').addEventListener('click', openGuide);
+  document.getElementById('apk').addEventListener('click', openGuide);
   document.getElementById('howto').onclick = openGuide;
   document.getElementById('gclose').onclick = () => guide.classList.remove('on');
   guide.onclick = e => { if (e.target === guide) guide.classList.remove('on'); };
-  if (location.hash === '#install') openGuide();
+  if (location.hash === '#install' && !ios) openGuide();
 </script>
 </body>
 </html>

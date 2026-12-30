@@ -20,6 +20,28 @@ self.addEventListener('message', (e) => e.waitUntil((async () => {
   }
 })()));
 
+// تنبيه من الخادم (supabase/functions/push). الآيفون يوقف الاشتراك إن وصل تنبيه ولم يُعرض.
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data.json(); } catch (_) { /* نعرض العنوان وحده */ }
+  e.waitUntil(self.registration.showNotification(d.title || 'وِرد قالون', {
+    body: d.body || '', tag: d.tag, dir: 'rtl', lang: 'ar', icon: 'icons/icon-192.png',
+    data: d.group_id || d.kind === 'feedback' ? `${d.kind}|${d.group_id || '-'}` : null,
+  }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const open = e.notification.data;
+  e.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const client = all.find((c) => c.url.startsWith(self.registration.scope));
+    if (!client) return self.clients.openWindow(open ? `./?open=${encodeURIComponent(open)}` : './');
+    if (open) client.postMessage(open);
+    return client.focus();
+  })());
+});
+
 async function handle(req, url, font) {
   const cache = await caches.open(CACHE);
   // رمز الدعوة في الرابط، أو رقم منع التخزين، لا يغيّر الملف

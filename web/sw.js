@@ -26,7 +26,7 @@ self.addEventListener('push', (e) => {
   try { d = e.data.json(); } catch (_) { /* نعرض العنوان وحده */ }
   e.waitUntil(self.registration.showNotification(d.title || 'وِرد قالون', {
     body: d.body || '', tag: d.tag, dir: 'rtl', lang: 'ar', icon: 'icons/icon-192.png',
-    data: d.group_id || d.kind === 'feedback' ? `${d.kind}|${d.group_id || '-'}` : null,
+    data: d.group_id || d.kind === 'feedback' || d.kind === 'reply' ? `${d.kind}|${d.group_id || '-'}` : null,
   }));
 });
 
